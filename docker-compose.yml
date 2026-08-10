@@ -1,0 +1,22 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: ottodot-trial-db
+    environment:
+      POSTGRES_USER: ottodot
+      POSTGRES_PASSWORD: ottodot
+      POSTGRES_DB: ottodot_trial
+    ports:
+      # Deliberately off the beaten path so it never collides with a local
+      # Postgres or another project's container. Override with PGPORT if needed.
+      - "${PGPORT:-55434}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ottodot -d ottodot_trial"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    volumes:
+      - ottodot-trial-pgdata:/var/lib/postgresql/data
+
+volumes:
+  ottodot-trial-pgdata:

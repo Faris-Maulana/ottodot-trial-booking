@@ -1,0 +1,40 @@
+{
+  "name": "ottodot-trial-booking",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Trial class booking slice with correctness guarantees under concurrent payment.",
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "tsc --noEmit",
+    "db:up": "sh scripts/compose.sh up -d --wait",
+    "db:down": "sh scripts/compose.sh down -v",
+    "db:migrate": "tsx scripts/migrate.ts",
+    "db:seed": "tsx scripts/seed.ts",
+    "db:reset": "npm run db:migrate && npm run db:seed",
+    "setup": "npm run db:up && npm run db:reset",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "demo:race": "tsx scripts/race-demo.ts",
+    "check:invariants": "tsx scripts/check-invariants.ts"
+  },
+  "dependencies": {
+    "next": "16.3.0",
+    "pg": "8.23.0",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "@types/pg": "^8.21.0",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.4",
+    "tsx": "^4.23.12",
+    "typescript": "~5.9.3",
+    "vitest": "^4.1.10"
+  }
+}
